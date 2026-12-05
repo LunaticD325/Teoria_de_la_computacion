@@ -78,7 +78,7 @@ def build_sim_and_conversions_tab(page: ft.Page):
     file_picker = ft.FilePicker()
     register_picker(page, file_picker)
 
-    status_text = ft.Text("Cargue un archivo .jff para visualizarlo y convertirlo", color=Colors.GREY_400)
+    status_text = ft.Text("Conversiones de Autómatas Finitos (Práctica 3)", color=Colors.GREY_400)
     current_automaton = {"obj": None}
 
     vis_original = AutomatonVisualizerWidget(title="1. Autómata Original")
@@ -122,7 +122,7 @@ def build_sim_and_conversions_tab(page: ft.Page):
             ft.Row(
                 [
                     PrimaryButton(
-                        "Cargar .jff",
+                        "Cargar .jff", visible=False,
                         icon=Icons.UPLOAD_FILE,
                         on_click=lambda _: file_picker.pick_files(allowed_extensions=["jff"]),
                     ),
@@ -186,7 +186,7 @@ def build_automata_to_regex_tab(page: ft.Page):
     file_picker = ft.FilePicker()
     register_picker(page, file_picker)
 
-    status_text = ft.Text("Cargue un archivo .jff para extraer su ER", color=Colors.GREY_400)
+    status_text = ft.Text("Extracción de Expresión Regular por Eliminación de Estados", color=Colors.GREY_400)
     regex_result = ft.Text(size=16, weight=ft.FontWeight.BOLD)
     vis_aut = AutomatonVisualizerWidget(title="Autómata Cargado")
 
@@ -222,7 +222,7 @@ def build_automata_to_regex_tab(page: ft.Page):
             ft.Row(
                 [
                     PrimaryButton(
-                        "Cargar .jff para ER",
+                        "Cargar .jff para ER", visible=False,
                         icon=Icons.UPLOAD_FILE,
                         on_click=lambda _: file_picker.pick_files(allowed_extensions=["jff"]),
                     ),
@@ -285,56 +285,82 @@ def build_validators_tab():
 
 def build_pda_tab(page: ft.Page):
     """Práctica 6: Carga .jff de PDA, ejemplo Anexo 1 y simulación visual de pila."""
-    file_picker = ft.FilePicker()
-    register_picker(page, file_picker)
+    from pathlib import Path
 
-    status_text = ft.Text("Modelo cargado: Ejemplo Anexo 1 L = {a^n b^n | n >= 1}", color=Colors.GREEN_400)
     pda_widget = PDAVisualizerWidget(pda=build_anbn_pda())
+    status_text = ft.Text(
+        "Modelo cargado: Ejemplo Anexo 1 L = {a^n b^n | n >= 1}",
+        color=Colors.GREEN_400,
+    )
 
-    def on_file_result(e: ft.FilePickerResultEvent):
-        if e.files and len(e.files) > 0:
-            try:
-                with open(e.files[0].path, "r", encoding="utf-8") as f:
-                    content = f.read()
-                pda_obj = PushdownAutomaton.from_jff_string(
-                    content, acceptance_mode=pda_widget.mode_dropdown.value or "final_state"
-                )
-                pda_widget.set_pda(pda_obj)
-                status_text.value = f"PDA cargado: {e.files[0].name} ({len(pda_obj.states)} estados)"
-                status_text.color = Colors.GREEN_400
-            except Exception as err:
-                status_text.value = f"Error al cargar PDA .jff: {str(err)}"
-                status_text.color = Colors.RED_400
-            status_text.update()
+    def load_jff_from_path(path: Path):
+        try:
+            content = path.read_text(encoding="utf-8")
+            pda_obj = PushdownAutomaton.from_jff_string(
+                content,
+                acceptance_mode=pda_widget.mode_dropdown.value or "final_state",
+            )
+            pda_widget.set_pda(pda_obj)
+            pda_widget.update()
+            page.update()
+            status_text.value = f"PDA cargado: {path.name} ({len(pda_obj.states)} estados)"
+            status_text.color = Colors.GREEN_400
+        except Exception as err:
+            status_text.value = f"Error al cargar {path.name}: {err}"
+            status_text.color = Colors.RED_400
+        status_text.update()
 
-    file_picker.on_result = on_file_result
-
-    def on_load_anexo1(e):
+    def on_load_anexo1(_):
         pda_widget.set_pda(build_anbn_pda())
         status_text.value = "Modelo cargado: Ejemplo Anexo 1 L = {a^n b^n | n >= 1}"
         status_text.color = Colors.GREEN_400
         status_text.update()
 
+    repo_root = Path(__file__).resolve().parent.parent
+    jff_dir = repo_root / "gramaticas" / "practica6"
+    jff_files = sorted(jff_dir.glob("*.jff"))
+
+    menu_items = [
+        ft.PopupMenuItem(
+            content=ft.Text(p.name),
+            on_click=lambda _, path=p: load_jff_from_path(path),
+        )
+        for p in jff_files
+    ]
+
+    repo_menu = ft.PopupMenuButton(
+        content=ft.Container(
+            content=ft.Row(
+                [
+                    ft.Icon(ft.Icons.FOLDER_OPEN, size=18),
+                    ft.Text(f"Ejercicios Lista 5 ({len(jff_files)} .jff)"),
+                    ft.Icon(ft.Icons.ARROW_DROP_DOWN, size=18),
+                ],
+                tight=True,
+            ),
+            padding=ft.Padding.symmetric(horizontal=12, vertical=8),
+            border=ft.Border.all(1, Colors.OUTLINE),
+            border_radius=8,
+        ),
+        items=menu_items,
+    )
+
     return ft.Column(
         [
             ft.Row(
                 [
-                    PrimaryButton(
-                        "Cargar PDA (.jff)",
-                        icon=Icons.UPLOAD_FILE,
-                        on_click=lambda _: file_picker.pick_files(allowed_extensions=["jff"]),
-                    ),
                     ft.OutlinedButton("Cargar Ejemplo a^n b^n (Anexo 1)", on_click=on_load_anexo1),
+                    repo_menu,
                     status_text,
                 ],
                 wrap=True,
+                vertical_alignment=ft.CrossAxisAlignment.CENTER,
             ),
-            ft.Divider(),
             pda_widget,
         ],
-        spacing=12,
+        expand=True,
+        scroll=ft.ScrollMode.AUTO,
     )
-
 
 def main(page: ft.Page):
     page.title = "Teoría de la Computación - Software Interactivo (Prácticas 3, 4, 5 y 6)"
