@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><!--Created with JFLAP 7.1.-->
+<structure>
+	<type>grammar</type>
+	<production>
+		<left>S</left>
+		<right>AX</right>
+	</production>
+	<production>
+		<left>X</left>
+		<right>BM</right>
+	</production>
+	<production>
+		<left>A</left>
+		<right>MY</right>
+	</production>
+	<production>
+		<left>Y</left>
+		<right>MN</right>
+	</production>
+	<production>
+		<left>B</left>
+		<right>AC</right>
+	</production>
+	<production>
+		<left>M</left>
+		<right>a</right>
+	</production>
+	<production>
+		<left>N</left>
+		<right>b</right>
+	</production>
+</structure>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><!--Created with JFLAP 7.1.-->
+<structure>
+	<type>grammar</type>
+	<production>
+		<left>P</left>
+		<right>PP</right>
+	</production>
+	<production>
+		<left>P</left>
+		<right>(P)</right>
+	</production>
+	<production>
+		<left>P</left>
+		<right>P+P</right>
+	</production>
+	<production>
+		<left>P</left>
+		<right>P*P</right>
+	</production>
+	<production>
+		<left>P</left>
+		<right>0</right>
+	</production>
+	<production>
+		<left>P</left>
+		<right>1</right>
+	</production>
+</structure>

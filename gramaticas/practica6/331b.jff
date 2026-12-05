@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><!--Created with JFLAP 7.1.-->
+<structure>
+	<type>grammar</type>
+	<production>
+		<left>S</left>
+		<right>aSaSbS</right>
+	</production>
+	<production>
+		<left>S</left>
+		<right>aSbSaS</right>
+	</production>
+	<production>
+		<left>S</left>
+		<right>bSaSaS</right>
+	</production>
+	<production>
+		<left>S</left>
+		<right/>
+	</production>
+</structure>

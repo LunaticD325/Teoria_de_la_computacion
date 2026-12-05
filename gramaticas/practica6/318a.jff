@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><!--Created with JFLAP 7.1.-->
+<structure>
+	<type>grammar</type>
+	<production>
+		<left>A</left>
+		<right>a</right>
+	</production>
+	<production>
+		<left>A</left>
+		<right>aB</right>
+	</production>
+	<production>
+		<left>A</left>
+		<right/>
+	</production>
+</structure>

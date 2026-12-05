@@ -5,6 +5,8 @@ from src.regex_parser import regex_to_automata
 from src.automata_to_regex import StateEliminationRegex
 from src.validators import SystemValidator
 from src.canvas_drawer import AutomatonVisualizerWidget
+from src.pda import PushdownAutomaton, build_anbn_pda
+from src.pda_visualizer import PDAVisualizerWidget
 
 Icons = getattr(ft, "Icons", getattr(ft, "icons", None))
 Colors = getattr(ft, "Colors", getattr(ft, "colors", None))
@@ -280,8 +282,62 @@ def build_validators_tab():
         ]
     )
 
+
+def build_pda_tab(page: ft.Page):
+    """Práctica 6: Carga .jff de PDA, ejemplo Anexo 1 y simulación visual de pila."""
+    file_picker = ft.FilePicker()
+    register_picker(page, file_picker)
+
+    status_text = ft.Text("Modelo cargado: Ejemplo Anexo 1 L = {a^n b^n | n >= 1}", color=Colors.GREEN_400)
+    pda_widget = PDAVisualizerWidget(pda=build_anbn_pda())
+
+    def on_file_result(e: ft.FilePickerResultEvent):
+        if e.files and len(e.files) > 0:
+            try:
+                with open(e.files[0].path, "r", encoding="utf-8") as f:
+                    content = f.read()
+                pda_obj = PushdownAutomaton.from_jff_string(
+                    content, acceptance_mode=pda_widget.mode_dropdown.value or "final_state"
+                )
+                pda_widget.set_pda(pda_obj)
+                status_text.value = f"PDA cargado: {e.files[0].name} ({len(pda_obj.states)} estados)"
+                status_text.color = Colors.GREEN_400
+            except Exception as err:
+                status_text.value = f"Error al cargar PDA .jff: {str(err)}"
+                status_text.color = Colors.RED_400
+            status_text.update()
+
+    file_picker.on_result = on_file_result
+
+    def on_load_anexo1(e):
+        pda_widget.set_pda(build_anbn_pda())
+        status_text.value = "Modelo cargado: Ejemplo Anexo 1 L = {a^n b^n | n >= 1}"
+        status_text.color = Colors.GREEN_400
+        status_text.update()
+
+    return ft.Column(
+        [
+            ft.Row(
+                [
+                    PrimaryButton(
+                        "Cargar PDA (.jff)",
+                        icon=Icons.UPLOAD_FILE,
+                        on_click=lambda _: file_picker.pick_files(allowed_extensions=["jff"]),
+                    ),
+                    ft.OutlinedButton("Cargar Ejemplo a^n b^n (Anexo 1)", on_click=on_load_anexo1),
+                    status_text,
+                ],
+                wrap=True,
+            ),
+            ft.Divider(),
+            pda_widget,
+        ],
+        spacing=12,
+    )
+
+
 def main(page: ft.Page):
-    page.title = "Teoría de la Computación - Software Interactivo (Prácticas 3, 4 y 5)"
+    page.title = "Teoría de la Computación - Software Interactivo (Prácticas 3, 4, 5 y 6)"
     page.scroll = ft.ScrollMode.AUTO
 
     views = [
@@ -289,6 +345,7 @@ def main(page: ft.Page):
         build_regex_to_automata_tab(),
         build_automata_to_regex_tab(page),
         build_validators_tab(),
+        build_pda_tab(page),
     ]
 
     content_container = ft.Container(content=views[0], padding=10)
@@ -307,6 +364,7 @@ def main(page: ft.Page):
         ft.OutlinedButton("2. ER -> Autómata (Visual)", on_click=lambda _: switch_tab(1)),
         ft.OutlinedButton("3. Autómata -> ER", on_click=lambda _: switch_tab(2)),
         ft.OutlinedButton("4. Validadores", on_click=lambda _: switch_tab(3)),
+        ft.OutlinedButton("5. Autómatas de Pila (PDA)", on_click=lambda _: switch_tab(4)),
     ]
     nav_buttons[0].style = ft.ButtonStyle(bgcolor=Colors.BLUE_700, color=Colors.WHITE)
 
