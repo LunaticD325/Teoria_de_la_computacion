@@ -1,3 +1,4 @@
+from src.equivalence_tab import build_equivalence_tab
 import flet as ft
 import xml.etree.ElementTree as ET
 from src.automata import Automata
@@ -372,6 +373,7 @@ def main(page: ft.Page):
         build_automata_to_regex_tab(page),
         build_validators_tab(),
         build_pda_tab(page),
+        build_equivalence_tab(page),
     ]
 
     content_container = ft.Container(content=views[0], padding=10)
@@ -391,6 +393,7 @@ def main(page: ft.Page):
         ft.OutlinedButton("3. Autómata -> ER", on_click=lambda _: switch_tab(2)),
         ft.OutlinedButton("4. Validadores", on_click=lambda _: switch_tab(3)),
         ft.OutlinedButton("5. Autómatas de Pila (PDA)", on_click=lambda _: switch_tab(4)),
+        ft.OutlinedButton("6. Equivalencia GIC <-> ADP", on_click=lambda _: switch_tab(5)),
     ]
     nav_buttons[0].style = ft.ButtonStyle(bgcolor=Colors.BLUE_700, color=Colors.WHITE)
 
