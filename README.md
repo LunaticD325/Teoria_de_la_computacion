@@ -25,6 +25,20 @@
 5. **Práctica 7 - Equivalencia entre GIC y Autómatas de Pila (ADP)**
    - [Documentación Técnica, JFLAP y Referencias APA](docs/practica7/reporte_practica7.md)
    - [6a Lista de Problemas y Ejercicios (362–389)](docs/practica7/Lista6_TC.pdf)
+6. **Práctica 8 - Máquinas de Turing y Lenguajes Recursivamente Enumerables**
+   - [Documentación Técnica, JFLAP, MTU y Referencias APA](docs/practica8/reporte_practica8.md)
+   - [7a Lista de Problemas y Ejercicios (393–408)](docs/practica8/Lista7_TC.pdf)
+
+---
+
+## Práctica 8: Máquinas de Turing y Lenguajes Recursivamente Enumerables
+
+### Arquitectura Implementada
+- **`src/turing.py`:** Motor lógico puro para Máquinas de Turing deterministas (`TuringMachine`, `TMTransition`), crecimiento dinámico bilateral de cinta, sucesión de descripciones instantáneas, detección de no detención (`inconcluso`) y Máquina de Turing Universal (`encode_tm_for_universal`, `run_universal_tm`).
+- **`src/jff_tm_io.py`:** Importador de archivos `.jff` de JFLAP (`<type>turing</type>`) compatibilizado con el simulador.
+- **`src/turing_tab.py`:** Pestaña interactiva (`7. Máquinas de Turing`) integrada en `src/app.py` con cinta dinámica visual, diagrama en `ft.canvas.Canvas`, ejecución paso a paso, evaluación por lotes y simulador de Máquina de Turing Universal.
+- **`maquinas/practica8/`:** Archivos JFLAP (`.jff`) correspondientes a los reactivos 393–406 (una cinta) y 407–408 (multicinta) de la 7a Lista.
+- **`tests/test_practica8.py`:** Suite de pruebas automatizadas con `pytest` para validaciones, expansión bilateral de cinta, ciclos infinitos (`inconcluso`), importación `.jff` de la Lista 7 y MTU.
 
 ---
 
