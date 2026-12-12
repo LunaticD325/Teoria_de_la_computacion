@@ -1,3 +1,4 @@
+from src.universal_tab import build_universal_tab
 from src.turing_tab import build_turing_tab
 from src.equivalence_tab import build_equivalence_tab
 import flet as ft
@@ -376,6 +377,7 @@ def main(page: ft.Page):
         build_pda_tab(page),
         build_equivalence_tab(page),
         build_turing_tab(page),
+        build_universal_tab(page),
     ]
 
     content_container = ft.Container(content=views[0], padding=10)
@@ -397,6 +399,7 @@ def main(page: ft.Page):
         ft.OutlinedButton("5. Autómatas de Pila (PDA)", on_click=lambda _: switch_tab(4)),
         ft.OutlinedButton("6. Equivalencia GIC <-> ADP", on_click=lambda _: switch_tab(5)),
         ft.OutlinedButton("7. Máquinas de Turing", on_click=lambda _: switch_tab(6)),
+        ft.OutlinedButton("8. MTU Universal", on_click=lambda _: switch_tab(7)),
     ]
     nav_buttons[0].style = ft.ButtonStyle(bgcolor=Colors.BLUE_700, color=Colors.WHITE)
 

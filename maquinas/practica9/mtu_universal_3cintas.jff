@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<structure>
+  <type>turing</type>
+  <tapes>3</tapes>
+  <automaton>
+    <state id="0" name="q0_init"><x>140.0</x><y>220.0</y><initial/></state>
+    <state id="1" name="q1_seek_rule"><x>320.0</x><y>140.0</y></state>
+    <state id="2" name="q2_match_state_sym"><x>520.0</x><y>140.0</y></state>
+    <state id="3" name="q3_apply_write_move"><x>520.0</x><y>300.0</y></state>
+    <state id="4" name="q4_reset_desc"><x>320.0</x><y>300.0</y></state>
+    <state id="5" name="q5_accept"><x>700.0</x><y>140.0</y><final/></state>
+    <state id="6" name="q6_reject"><x>700.0</x><y>300.0</y></state>
+    <transition>
+      <from>0</from><to>1</to>
+      <read tape="1">1</read><write tape="1">1</write><move tape="1">S</move>
+      <read tape="2">*</read><write tape="2">*</write><move tape="2">S</move>
+      <read tape="3">1</read><write tape="3">1</write><move tape="3">S</move>
+    </transition>
+    <transition>
+      <from>1</from><to>2</to>
+      <read tape="1">1</read><write tape="1">1</write><move tape="1">R</move>
+      <read tape="2">*</read><write tape="2">*</write><move tape="2">S</move>
+      <read tape="3">1</read><write tape="3">1</write><move tape="3">R</move>
+    </transition>
+    <transition>
+      <from>2</from><to>3</to>
+      <read tape="1">0</read><write tape="1">0</write><move tape="1">R</move>
+      <read tape="2">*</read><write tape="2">*</write><move tape="2">S</move>
+      <read tape="3"/>   <write tape="3"/>   <move tape="3">L</move>
+    </transition>
+    <transition>
+      <from>3</from><to>4</to>
+      <read tape="1">1</read><write tape="1">1</write><move tape="1">L</move>
+      <read tape="2">*</read><write tape="2">*</write><move tape="2">R</move>
+      <read tape="3">1</read><write tape="3">1</write><move tape="3">S</move>
+    </transition>
+    <transition>
+      <from>4</from><to>1</to>
+      <read tape="1">1</read><write tape="1">1</write><move tape="1">S</move>
+      <read tape="2">*</read><write tape="2">*</write><move tape="2">S</move>
+      <read tape="3">1</read><write tape="3">1</write><move tape="3">S</move>
+    </transition>
+    <transition>
+      <from>1</from><to>5</to>
+      <read tape="1">0</read><write tape="1">0</write><move tape="1">S</move>
+      <read tape="2"/>   <write tape="2"/>   <move tape="2">S</move>
+      <read tape="3">1</read><write tape="3">1</write><move tape="3">S</move>
+    </transition>
+    <transition>
+      <from>1</from><to>6</to>
+      <read tape="1"/>   <write tape="1"/>   <move tape="1">S</move>
+      <read tape="2">*</read><write tape="2">*</write><move tape="2">S</move>
+      <read tape="3">1</read><write tape="3">1</write><move tape="3">S</move>
+    </transition>
+  </automaton>
+</structure>

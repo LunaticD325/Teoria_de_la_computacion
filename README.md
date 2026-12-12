@@ -28,6 +28,19 @@
 6. **Práctica 8 - Máquinas de Turing y Lenguajes Recursivamente Enumerables**
    - [Documentación Técnica, JFLAP, MTU y Referencias APA](docs/practica8/reporte_practica8.md)
    - [7a Lista de Problemas y Ejercicios (393–408)](docs/practica8/Lista7_TC.pdf)
+7. **Práctica 9 - Emulación de Máquinas de Turing y Máquina de Turing Universal**
+   - [Documentación Técnica, Repositorios, Ejercicio 461, 18 Simulaciones y Referencias APA](docs/practica9/reporte_practica9.md)
+   - [Archivo de las 18 Codificaciones <M, w>](maquinas/practica9/codificaciones_18.txt)
+
+---
+
+## Práctica 9: Emulación de Máquinas de Turing y Máquina de Turing Universal
+
+### Arquitectura Implementada
+- **`src/universal_tm.py`:** Codificador y decodificador binario `<M, w>` (`encode_tm_binary`, `decode_tm_binary`) con detección exacta de errores sintácticos (`EncodingFormatError`), motor multicinta (`MultiTapeTuringMachine`) y simulación sincronizada de 3 cintas (`simulate_utm_3tapes`).
+- **`src/universal_tab.py`:** Pestaña interactiva (`8. MTU Universal`) integrada en `src/app.py` con decodificación visual de `M` (tabla $\delta$ y diagrama en `ft.canvas.Canvas`), importación de MTU multicinta `.jff`, simulación paso a paso de 3 cintas y verificación automática contra la ejecución directa `M(w)`.
+- **`maquinas/practica9/`:** Archivo JFLAP multicinta (`mtu_universal_3cintas.jff`), tres Máquinas de Turing (`mt1_regular_0star1star.jff`, `mt2_palindromos.jff`, `mt3_suma_unaria.jff`) y las 18 codificaciones en `codificaciones_18.txt`.
+- **`tests/test_practica9.py`:** Suite de pruebas automatizadas con `pytest` para los 18 casos del Ejercicio 2, importación multicinta `.jff`, rechazo de codificaciones mal formadas y límite de pasos (`inconcluso`).
 
 ---
 
