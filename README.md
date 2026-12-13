@@ -31,6 +31,19 @@
 7. **Práctica 9 - Emulación de Máquinas de Turing y Máquina de Turing Universal**
    - [Documentación Técnica, Repositorios, Ejercicio 461, 18 Simulaciones y Referencias APA](docs/practica9/reporte_practica9.md)
    - [Archivo de las 18 Codificaciones <M, w>](maquinas/practica9/codificaciones_18.txt)
+8. **Práctica 10 - Detención de Máquinas de Turing (AUTECH), Modelado Computacional y Compiladores**
+   - [Documentación Técnica, Tuplas, Tablas δ, Modelado, Compiladores y Referencias APA](docs/practica10/reporte_practica10.md)
+   - [Evidencias de AUTECH (Simulación y Grafo)](evidencias/practica10/)
+
+---
+
+## Práctica 10: Detención de Máquinas de Turing (AUTECH), Modelado Computacional y Compiladores
+
+### Contenido Desarrollado
+- **Ejercicio 1 (Detención en Problemas Decidibles):** Diseño y verificación en **AUTECH** de máquinas decisoras para $L_1 = \{0^n 1^n \mid n \ge 0\}$ y $L_2 = \{a^n b^n c^n \mid n \ge 0\}$ (5 cadenas aceptadas y 5 rechazadas cada una, cotas cuadráticas de detención $O(m^2)$) junto con sus variantes reconocedoras que divergen ante cadenas fuera del lenguaje.
+- **Ejercicio 2 (Modelado Computacional):** Formulación como lenguajes de decisión y modelado formal del **Problema de los Jarrones (3L y 5L $\to$ 4L)** mediante un AFD de 24 estados y del **Problema de la Mochila 0-1** mediante Máquina de Turing, distinguiendo decidibilidad de eficiencia polinomial.
+- **Ejercicio 3 (Teoría de la Computación y Compiladores):** Relación de las 6 fases de un compilador con expresiones regulares/AFD (identificadores en AUTECH), GIC/ADP (derivación aritmética) y límites de indecidibilidad por el **Teorema de Rice**.
+- **`tests/test_practica10.py`:** Suite de pruebas automatizadas con `pytest` que verifica los decisores, las variantes que no se detienen y el modelo de estados de los jarrones.
 
 ---
 
